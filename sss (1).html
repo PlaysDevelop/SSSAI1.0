@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14213d"><title>SSS · Super SoulS</title>
+<style>
+:root{--w:#fff;--b:#f3ead9;--n:#14213d;--r:#7a1f2b;--g:#e8e2d4}
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
+body{background:var(--w);color:var(--n);height:100dvh;overflow:hidden}
+button{cursor:pointer;border:0;transition:.25s}button:active{transform:scale(.94)}
+.fade{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+#auth{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--w),var(--b));z-index:9}
+.card{background:var(--w);padding:28px;border-radius:22px;width:min(340px,90vw);box-shadow:0 12px 40px #14213d22}
+.logo{font-size:34px;font-weight:800;letter-spacing:3px;animation:glow 3s infinite}@keyframes glow{50%{text-shadow:0 0 18px var(--r)}}
+.card input{width:100%;padding:12px;margin:8px 0;border:1px solid var(--g);border-radius:12px;background:var(--b)}
+.btn{background:var(--n);color:#fff;padding:12px;border-radius:12px;width:100%;margin-top:8px}.btn:hover{background:var(--r)}
+#app{display:none;height:100dvh;grid-template-columns:260px 1fr}
+#side{background:var(--b);padding:14px;overflow:auto;transition:.3s}
+.conv{padding:10px;border-radius:10px;margin:4px 0;cursor:pointer;font-size:14px}.conv:hover,.conv.on{background:var(--w)}
+main{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--g)}
+#menu{display:none;background:none;font-size:22px}
+.av{position:relative;width:48px;height:48px;background:none}
+.av svg{position:absolute;inset:0;transform:rotate(-90deg)}.av img{position:absolute;inset:6px;width:36px;height:36px;border-radius:50%;object-fit:cover}
+#ring{transition:stroke-dashoffset 1s}
+#pm{position:absolute;right:12px;top:66px;background:var(--w);border-radius:16px;padding:16px;width:260px;box-shadow:0 10px 36px #14213d33;display:none;z-index:5}
+#pm input,#pm textarea{width:100%;padding:8px;margin:4px 0 8px;border:1px solid var(--g);border-radius:8px}
+.bar{height:8px;background:var(--g);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--n);transition:1s}
+#msgs{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:12px 14px;border-radius:16px;animation:up .4s both;white-space:pre-wrap;word-break:break-word}
+.u{align-self:flex-end;background:var(--n);color:#fff}.a{background:var(--b)}
+.m img{max-width:100%;border-radius:10px;margin-top:8px}.m a{color:var(--r);display:block;margin-top:6px;font-weight:600}
+.th{color:#8a8a8a;font-size:13px;margin:6px 4px 0;align-self:flex-start;max-width:88%}.th summary{cursor:pointer;font-weight:500;list-style:none}.th summary:after{content:' ●●●';animation:bl 1s infinite}.th.done summary:after{content:' ›';animation:none}
+@keyframes bl{50%{opacity:.2}}.th p{animation:up .4s both;margin-top:4px}
+#in{flex:none;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--g)}
+#box{display:flex;gap:8px}#box textarea{flex:1;padding:12px;border-radius:14px;border:1px solid var(--g);resize:none;height:48px;background:var(--b)}
+#send{background:var(--r);color:#fff;border-radius:14px;padding:0 16px}
+#tools{margin-top:8px;display:flex;gap:8px;align-items:center;position:relative}
+#plus{flex:none;width:44px;height:44px;box-shadow:0 4px 14px #14213d55;animation:pl 2.4s infinite;border-radius:50%;background:var(--n);color:#fff;font-size:20px}
+#pop{display:none;position:absolute;bottom:46px;left:0;background:var(--w);padding:12px;border-radius:14px;box-shadow:0 8px 30px #14213d33;width:230px}
+#pop select,#pop button{width:100%;padding:9px;margin:4px 0;border-radius:8px;border:1px solid var(--g);background:var(--b)}
+.chip{font-size:12px;background:var(--b);padding:5px 9px;border-radius:20px}
+
+body.paused *{animation-play-state:paused!important;transition:none!important}#pb{background:var(--n);color:#fff;padding:8px 14px;font-size:13px;display:flex;justify-content:space-between;cursor:pointer;transition:opacity .4s}#pb b{color:var(--b)}#pb:hover{background:var(--r)}#pro{position:fixed;inset:0;background:#14213d99;display:none;align-items:center;justify-content:center;z-index:20}#pro li{margin:8px 0 8px 18px;font-size:14px}#pro .logo{color:var(--r)}@keyframes pl{50%{box-shadow:0 0 0 7px #7a1f2b33}}#send:disabled{opacity:.5}.m b{font-weight:700}.m pre{background:var(--n);color:#fff;padding:10px;border-radius:10px;overflow:auto;white-space:pre;margin:6px 0;font-size:13px}.m code{background:var(--w);padding:1px 5px;border-radius:5px}
+.callout{background:var(--w);border-left:4px solid var(--r);padding:8px 10px;border-radius:8px;margin:6px 0}.quiz,.chips{display:flex;flex-direction:column;gap:6px;margin:8px 0}.chips{flex-direction:row;flex-wrap:wrap}
+.quiz button,.chips button{background:var(--w);color:var(--n);padding:9px 12px;border-radius:12px;border:1px solid var(--g);text-align:left}.quiz button:hover,.chips button:hover{background:var(--n);color:#fff}.quiz .ok{background:#2d7a46!important;color:#fff!important}.quiz .no{background:var(--r)!important;color:#fff!important}
+#callui{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,var(--b),var(--w));z-index:30;text-align:center;padding:20px}
+.orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--n));animation:orb 2s infinite}.orb.f{background:radial-gradient(circle at 35% 35%,#fff,var(--r));animation-duration:.7s}.orb.p{animation-duration:1s;opacity:.7}
+@keyframes orb{50%{transform:scale(1.15);box-shadow:0 0 50px #14213d55}}#callui button{padding:12px 18px;border-radius:14px;background:var(--n);color:#fff;margin:4px}#callui .hang{background:var(--r)}
+/* ===== Layout automático: PC x celular (classes definidas pelo app.js) ===== */
+body.pc #app{grid-template-columns:280px 1fr}
+body.pc #msgs{padding:24px max(16px,calc((100% - 860px)/2))}
+body.pc #in{padding-left:max(14px,calc((100% - 860px)/2));padding-right:max(14px,calc((100% - 860px)/2))}
+body.pc .m{max-width:78%;font-size:15px}
+body.pc #menu{display:none}
+body.pc #pm{width:300px}
+body.mobile #app{grid-template-columns:1fr}
+body.mobile #side{position:fixed;left:-280px;width:270px;height:100%;z-index:6;box-shadow:6px 0 24px #14213d22}
+body.mobile #side.open{left:0}
+body.mobile #menu{display:block;font-size:26px;padding:4px 8px}
+body.mobile .m{max-width:92%;font-size:15px}
+body.mobile #msgs{padding:12px}
+body.mobile #send,body.mobile #plus{min-height:44px;min-width:44px}
+body.mobile #pm{left:12px;right:12px;width:auto}
+body.mobile.land #in{padding-top:6px}body.mobile.land #callui .orb{width:90px;height:90px}
+
+.m img.gen{cursor:pointer;outline:2px solid transparent;transition:.2s}.m img.gen:hover{outline-color:var(--r)}
+#ed{position:fixed;inset:0;background:#14213dcc;display:none;align-items:center;justify-content:center;z-index:25}
+.edbox{background:var(--w);padding:14px;border-radius:18px;width:min(560px,94vw);max-height:94dvh;overflow:auto}
+#edc{width:100%;touch-action:none;border-radius:12px;cursor:crosshair;background:var(--b);display:block;margin-top:6px}
+.edrow{display:flex;gap:8px;margin-top:8px}.edrow input{flex:1;min-width:0;padding:10px;border:1px solid var(--g);border-radius:10px}.edrow .btn{margin:0;width:auto;flex:1}
+
+.prpill{background:var(--n);color:#fff;padding:8px 12px;border-radius:20px;font-size:13px}.prpill:hover{background:var(--r)}
+#pr{position:fixed;inset:0;background:linear-gradient(135deg,#fff,var(--b));display:none;flex-direction:column;z-index:22;animation:up .35s both}
+.prh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--g);background:var(--w)}.prh b{font-size:20px;letter-spacing:1px}.prh span{margin-left:auto;font-size:13px;color:#6b7280}.prh button{background:var(--n);color:#fff;border-radius:10px;padding:6px 12px}
+.prb{display:flex;flex:1;min-height:0}.prs{width:290px;overflow:auto;padding:14px;background:var(--b);font-size:13px}.prs summary{font-weight:700;margin-bottom:6px;cursor:pointer}.prs label{display:block;margin:10px 0 3px;font-weight:600}
+.prs select,.prs input[type=number]{width:100%;padding:9px;border-radius:10px;border:1px solid var(--g);background:var(--w);margin-top:4px}.prs .chk{display:flex;gap:6px;align-items:center}.est{margin-top:14px;padding:12px;border-radius:14px;background:var(--w);border-left:4px solid var(--r);line-height:1.6}
+.prc{flex:1;display:flex;flex-direction:column;min-width:0}#prchat{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.prin{padding:12px 16px;border-top:1px solid var(--g);background:var(--w)}.prin textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--g);background:var(--b);resize:none}.prbt{display:flex;gap:8px;margin-top:8px}.prbt button{flex:1;padding:12px;border-radius:12px;background:var(--b);color:var(--n)}.prbt .go{background:var(--r);color:#fff}
+.prth{font-size:12px;color:#8a8a8a;max-height:130px;overflow:auto}.prbar{height:8px;background:var(--g);border-radius:8px;overflow:hidden;margin:8px 0}.prbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--n),#2563eb);transition:.6s}
+.prp video{width:100%;border-radius:12px;background:#000}.prct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:13px}.prct button{padding:6px 10px;border-radius:8px;background:var(--n);color:#fff}.prs2{display:flex;gap:6px;overflow:auto;padding:4px 0}.prs2 img{height:54px;border-radius:6px;cursor:pointer;flex:none;border:2px solid transparent}.prs2 img:hover{border-color:var(--r)}
+body.mobile .prb{flex-direction:column}body.mobile .prs{width:auto;max-height:36%}
+.pvw{margin-top:8px}.pvw .chip{margin:0 6px 6px 0;border:0;cursor:pointer}.pvw iframe{width:100%;height:380px;border:1px solid var(--g);border-radius:12px;background:#fff}.pvw.full{position:fixed;inset:0;z-index:40;background:#fff;padding:10px}.pvw.full iframe{height:calc(100% - 44px)}
+</style></head><body>
+<div id="auth"><div class="card fade"><div class="logo">SSS</div><p style="font-size:13px;margin-bottom:10px">Super SoulS</p>
+<input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Senha">
+<button class="btn" onclick="auth(0)">Entrar</button><button class="btn" style="background:var(--b);color:var(--n)" onclick="auth(1)">Cadastrar</button><p id="err" style="color:var(--r);font-size:13px;margin-top:8px"></p></div></div>
+<div id="pro" onclick="if(event.target==this)this.style.display='none'"><div class="card fade"><div class="logo">SSS PRO</div><ul><li>10x mais créditos de bônus</li><li>Prioridade na GPU: respostas mais rápidas</li><li>HSS multiagentes com custo reduzido</li><li>Projetos maiores, sem limite de arquivos</li><li>Mais imagens, sprites e modelos 3D</li></ul><button class="btn" onclick="goPro()">Assinar o plano Pro</button><button class="btn" style="background:var(--b);color:var(--n)" onclick="pro.style.display='none'">Agora não</button></div></div><div id="pr"><div class="prh"><b>🎬 ProgramR</b><span id="prcr"></span><button onclick="prClose()">✕</button></div><div class="prb"><details class="prs" open><summary>⚙️ Configurações do anime</summary>
+<label>Modelo</label><select id="prm" onchange="prEst()"><option value="SSS-1.0">SSS-1.0</option><option value="HSS">HSS – multiagentes (1,5x)</option></select>
+<label>Esforço</label><select id="pre" onchange="prEst()"><option>baixo</option><option>médio</option><option>alto</option><option>extremo</option></select>
+<label>Duração</label><select id="prd" onchange="prEst()"><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="600">10 minutos</option><option value="c">Personalizado</option></select><input id="prdc" type="number" min="0.5" step="0.5" placeholder="minutos" style="display:none" oninput="prEst()">
+<label>FPS</label><select id="prf" onchange="prEst()"><option value="auto">Automático (a IA escolhe por cena)</option><option>15</option><option>30</option><option>45</option><option value="c">Personalizado</option></select><input id="prfc" type="number" min="6" max="60" placeholder="fps (6 a 60)" style="display:none" oninput="prEst()">
+<label>Animação</label><select id="prmo" onchange="prEst()"><option value="rapida">Rápida (câmera + quadros intermediários)</option><option value="animada">Animada (IA de vídeo, bem mais lenta)</option></select>
+<label>Voz</label><select id="prv"><option>Francisca</option><option>Antonio</option><option>Thalita</option></select>
+<label class="chk"><input type="checkbox" id="prwm"> Remover marca d'água <small>(Pro/Moderador)</small></label><div id="pres" class="est"></div></details>
+<section class="prc"><div id="prchat"></div><div class="prin"><textarea id="prt" rows="2" placeholder="Descreva o anime que quer criar..."></textarea><div class="prbt"><button onclick="prSend()">💬 Conversar</button><button class="go" onclick="prGen()">🎬 Gerar anime</button></div></div></section></div></div><div id="callui"><div class="orb" id="orb" onclick="barge()" title="Toque para interromper a IA"></div><input type="file" id="shot" accept="image/*" hidden onchange="loadShot(this.files[0])"><h2 id="cs"></h2><p id="heard" style="min-height:22px"></p><p id="tom" style="font-size:13px;color:#8a8a8a"></p><div><button id="tela" onclick="shareScreen()">🖥️ Compartilhar tela</button><button class="hang" onclick="endCall()">📵 Encerrar</button></div></div><div id="ed"><div class="edbox"><b>✏️ Editar imagem</b><p style="font-size:13px;margin-top:4px">Circule (ou pinte) na foto o que quer alterar e diga a mudança.</p><canvas id="edc"></canvas><div class="edrow"><input id="edt" placeholder="Ex.: deixe de vermelho / troque por um chapéu azul"><button class="btn" onclick="edApply()">Aplicar</button></div><div class="edrow"><button class="btn" style="background:var(--b);color:var(--n)" onclick="edClear()">Limpar</button><button class="btn" style="background:var(--b);color:var(--n)" onclick="edClose()">Fechar</button></div></div></div><div id="app"><aside id="side"><button class="btn" onclick="newChat()">+ Nova conversa</button><div id="list"></div></aside>
+<main><header><button id="menu" onclick="side.classList.toggle('open')">☰</button><b class="logo" style="font-size:20px;animation:none">SSS</b>
+<div style="display:flex;align-items:center;gap:6px"><button class="prpill" onclick="prOpen()">🎬 ProgramR</button><button id="call" onclick="startCall()" style="background:none;font-size:24px">📞</button><button class="av" onclick="pm.style.display=pm.style.display=='block'?'none':'block'"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#e8e2d4" stroke-width="3"/><circle id="ring" cx="24" cy="24" r="21" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132"/></svg><img id="pic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='36' height='36' fill='%2314213d'/%3E%3C/svg%3E"></button></div></header><div id="pb" onclick="showPro()"><span id="pbt"></span><b>Ver Pro →</b></div>
+<div id="pm"><b id="who"></b><p id="cr" style="font-size:13px;margin:8px 0"></p><div class="bar"><i id="bi"></i></div><hr style="margin:12px 0;border:0;border-top:1px solid var(--g)">
+<label style="font-size:12px">Foto</label><input type="file" accept="image/*" onchange="setPic(this)"><label style="font-size:12px">URL do backend (Colab)</label><input id="url" placeholder="https://xxxx.trycloudflare.com"><label style="font-size:12px">Instruções da IA</label><textarea id="sys" rows="2"></textarea><button class="btn" onclick="saveCfg()">Salvar</button><button class="btn" style="background:var(--r)" onclick="showPro()">⭐ Plano Pro</button><button class="btn" style="background:var(--b);color:var(--n)" onclick="logout()">Sair</button></div>
+<div id="msgs"></div>
+<div id="in"><div id="box"><textarea id="t" placeholder="Escreva para a SSS..."></textarea><button id="send" onclick="send()">➤</button></div>
+<div id="tools"><button id="plus" onclick="pop.style.display=pop.style.display=='block'?'none':'block'">+</button><span class="chip" id="chip"></span><span class="chip" id="plat"></span><span class="chip" id="fl" style="display:none"></span>
+<div id="pop"><button onclick="f.click()">📎 Enviar arquivo</button><label style="font-size:12px">Modelo</label><select id="mod" onchange="chipU()"><option value="SSS-1.0">SSS-1.0</option><option value="HSS">HSS – multiagentes</option></select><label style="font-size:12px">Esforço</label><select id="eff" onchange="chipU()"><option>baixo</option><option>médio</option><option>alto</option><option>extremo</option></select></div></div></div></main></div>
+<input type="file" id="f" hidden multiple>
+<script>/* Detecta PC x celular e reenquadra o layout (também ao girar a tela ou redimensionar) */
+function layout(){const touch=matchMedia("(pointer:coarse)").matches,ua=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),mob=ua||(touch&&innerWidth<1024)||innerWidth<700;
+ const b=document.body.classList;b.toggle("mobile",mob);b.toggle("pc",!mob);b.toggle("land",innerWidth>innerHeight);
+ if(!mob){const s=document.getElementById("side");if(s)s.classList.remove("open")}}
+layout();addEventListener("resize",layout);addEventListener("orientationchange",()=>setTimeout(layout,200));
+
+const $=i=>document.getElementById(i),LS=localStorage,EX={baixo:0,"médio":3000,alto:10000,extremo:100000},TWO=72e5;
+let U=null,E=null,cur=null,files=[];const DB=()=>JSON.parse(LS.sss||"{}"),save=()=>{try{const d=DB();d[E]=U;LS.sss=JSON.stringify(d)}catch(e){}};
+function auth(reg){const e=$("em").value.trim().toLowerCase(),p=$("pw").value,d=DB();
+ if(!e||p.length<4)return $("err").textContent="E-mail e senha (mín. 4).";
+ if(reg){if(d[e])return $("err").textContent="Já cadastrado.";d[e]={p:btoa(p),granted:0,used:0,tick:0,chats:[],cfg:{}};LS.sss=JSON.stringify(d)}
+ if(!d[e]||d[e].p!=btoa(p))return $("err").textContent="Dados inválidos.";
+ E=e;SESSPW=p;U=d[e];if(!U.tick){U.granted=1e6;U.tick=Date.now()}LS.sssU=e;save();$("auth").style.display="none";$("app").style.display="grid";boot()}
+function tick(){const n=Math.floor((Date.now()-U.tick)/TWO);if(n>0){U.granted+=n*1e4;U.tick+=n*TWO;save()}ui()}
+function ui(){if(U.mod){$("ring").style.strokeDashoffset=132;$("bi").style.width="0%";$("cr").innerHTML="👑 <b>Moderador</b><br>Créditos infinitos · sem marca d'água · sem anúncios Pro";$("who").textContent=E;return}const av=U.granted-U.used,pc=(U.used/U.granted*100).toFixed(2);
+ $("ring").style.strokeDashoffset=132*(1-Math.min(U.used/1e5,1));$("bi").style.width=pc+"%";
+ $("cr").innerHTML=`Usado: <b>${pc}%</b><br>Disponível: <b>${av.toLocaleString("pt-BR")}</b> créditos<br>Próximo bônus (+10.000) em ${Math.ceil((TWO-(Date.now()-U.tick))/6e4)} min`;$("who").textContent=E}
+function boot(){U.cfg=U.cfg||{};$("url").value=U.cfg.url||"";$("sys").value=U.cfg.sys||"";if(U.cfg.pic)$("pic").src=U.cfg.pic;
+ if(!U.chats.length)newChat();else open_(U.chats[0].id);chipU();setInterval(tick,3e4);tick();list();bannerLoop();setTimeout(showPro,4000);loadStatus();setInterval(loadStatus,15000);checkRole()}
+function chipU(){$("chip").textContent=$("mod").value+" · "+$("eff").value}
+function newChat(){const c={id:Date.now(),t:"Nova conversa",m:[]};U.chats.unshift(c);save();open_(c.id);list()}
+function open_(id){cur=U.chats.find(c=>c.id==id);$("msgs").innerHTML="";cur.m.forEach(m=>bub(m.r,m.x,m.fs,1));list();side.classList.remove("open")}
+function list(){$("list").innerHTML=U.chats.map(c=>`<div class="conv ${c==cur?"on":""} fade" onclick="open_(${c.id})">💬 ${c.t.slice(0,28)}</div>`).join("")}
+function bub(r,x,fs,quiet){const d=document.createElement("div");d.className="m "+(r=="u"?"u":"a");(r=="u"?(d.textContent=x):renderMd(d,x));(fs||[]).forEach(f=>{if(f.img){const i=new Image();i.className="gen";i.src=f.img;d.append(i)}if(f.url){const a=document.createElement("a");a.href=f.url;a.download=f.name;a.textContent="⬇ "+f.name;d.append(a)}});$("msgs").append(d);$("msgs").scrollTop=1e9;return d}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function think(box,steps){for(const s of steps){const p=document.createElement("p");p.textContent="• "+s;box.append(p);$("msgs").scrollTop=1e9;await sleep(450)}}
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+function askNotif(){const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(LN){try{LN.requestPermissions()}catch(e){}return}if("Notification"in window&&Notification.permission=="default")Notification.requestPermission()}
+function notify(t){const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(LN){try{LN.schedule({notifications:[{id:Date.now()%2e9|0,title:"SSS",body:t}]})}catch(e){}return}if(!("Notification"in window)||Notification.permission!="granted")return;try{new Notification("SSS",{body:t})}catch(e){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification("SSS",{body:t}))}}
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
+async function poll(job,th){let n=0,fl=0;for(;;){let j;
+ try{j=await(await fetch(U.cfg.url+"/job/"+job)).json();fl=0}catch(e){if(++fl>=3)throw new Error("Perdi a conexão com o servidor (Colab/Kaggle caiu, desconectou ou a URL mudou).");await sleep(2000);continue}
+ if(j.status=="missing")throw new Error("O servidor reiniciou e perdeu a tarefa.");
+ for(;n<j.thoughts.length;n++){const p=document.createElement("p");p.textContent="• "+j.thoughts[n];th.append(p);$("msgs").scrollTop=1e9}
+ if(j.status=="error")throw new Error(j.error||"Erro no servidor.");
+ if(j.status!="running")return j.result;await sleep(document.hidden?5000:1200)}}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function renderMd(el,t){el.innerHTML=t.split(/(```[\s\S]*?```)/g).map(p=>{const m=p.match(/^```(\w*)\n?([\s\S]*?)```$/);
+ if(!m)return esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*/g,"$1<i>$2</i>").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/^&gt; ?(.*)$/gm,'<div class="callout">$1</div>');
+ const l=m[1],c=m[2];if(l=="chips"||l=="quiz"){try{const j=JSON.parse(c);if(l=="chips")return '<div class="chips">'+j.map(o=>`<button onclick="chip(this)">${esc(String(o))}</button>`).join("")+"</div>";
+  return `<div class="quiz" data-a="${+j.ans}"><b>🧩 ${esc(j.q)}</b>`+j.opts.map((o,i)=>`<button onclick="qz(this,${i})">${esc(String(o))}</button>`).join("")+"</div>"}catch(e){}}
+ return "<pre>"+esc(c)+"</pre>"}).join("")}
+function chip(b){if(busy)return;$("t").value=b.textContent;send()}
+function qz(b,i){const d=b.parentNode;if(d.dataset.done)return;d.dataset.done=1;[...d.querySelectorAll("button")].forEach((x,j)=>{if(j==d.dataset.a)x.classList.add("ok");else if(x==b)x.classList.add("no")})}
+let call=null;
+function setCs(s){$("cs").textContent={ouvindo:"Ouvindo...",pensando:"Pensando...",falando:"Falando..."}[s];$("orb").className="orb "+({falando:"f",pensando:"p"}[s]||"")}
+async function startCall(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(call)return;
+ if(!U.cfg.url)return alert("Configure a URL do backend primeiro (foto de perfil → configurações).");
+ if(!SR)return alert("Este navegador não tem reconhecimento de voz. Use o Chrome.");
+ if(!window.isSecureContext)return alert("O microfone só funciona em site seguro (https) ou localhost. Hospede o arquivo (ex.: Netlify Drop ou GitHub Pages) em vez de abrir direto do celular.");
+ const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);let st=null,ac=null,an=null,buf=null;
+ if(!mob){try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});ac=new AudioContext();an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);buf=new Float32Array(an.fftSize)}catch(e){return alert("Preciso da permissão do microfone. Toque no cadeado da barra de endereço e permita.")}}
+ const C=call={st,ac,mob,hist:[],rms:[],t0:0,speaking:false,busy:false,on:true,fatal:false,last:Date.now(),rec:new SR()};$("callui").style.display="flex";$("heard").textContent="🎙️ Ligando o microfone...";$("tom").textContent="";setCs("ouvindo");
+ C.tm=setInterval(()=>{if(an){an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const r=Math.sqrt(s/buf.length);if(r>.02){C.rms.push(r);if(!C.t0)C.t0=Date.now()}if(C.speaking&&r>.3)barge()}
+  if(C.vid&&!C.busy&&!C.speaking&&Date.now()-C.last>25000){C.last=Date.now();turn("[Comente ou sugira algo curto sobre o que estou mostrando agora]",true)}},80);
+ C.rec.lang="pt-BR";C.rec.continuous=!mob;C.rec.interimResults=true;
+ C.rec.onstart=()=>{if(call)$("heard").textContent="🎙️ Microfone ligado, pode falar"};
+ C.rec.onresult=e=>{let fin="",tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;e.results[i].isFinal?fin+=x:tmp+=x}
+  if(!C.t0)C.t0=Date.now();if(tmp.trim().length>2&&C.speaking)barge();$("heard").textContent=tmp||fin;if(fin.trim())turn(fin.trim())};
+ C.rec.onerror=e=>{const m={"not-allowed":"Microfone bloqueado. Toque no cadeado da barra de endereço e permita o microfone.","service-not-allowed":"O navegador bloqueou o reconhecimento de voz neste site.","audio-capture":"Não achei um microfone livre (outro app pode estar usando).","network":"O reconhecimento de voz precisa de internet."}[e.error];if(m){$("heard").textContent="⚠️ "+m;C.fatal=true}};
+ C.rec.onend=()=>{if(call&&call.on&&!call.fatal&&!(call.mob&&call.speaking))setTimeout(()=>{try{call.rec.start()}catch(e){}},call.mob?250:0)};
+ try{C.rec.start()}catch(e){$("heard").textContent="⚠️ Não consegui iniciar o microfone."}}
+function resume(){if(call&&call.mob&&call.on&&!call.fatal)try{call.rec.start()}catch(e){}}
+function barge(){const C=call;if(!C)return;speechSynthesis.cancel();if(C.ctl)C.ctl.abort();C.speaking=false;setCs("ouvindo");resume()}
+function tone(x){const C=call,r=C.rms,n=r.length||1,dur=Math.max((Date.now()-(C.t0||Date.now()))/1000,.5),w=x.split(/\s+/).length/dur,loud=r.length>0,mean=r.reduce((a,b)=>a+b,0)/n,pk=Math.max(0,...r);C.rms=[];C.t0=0;
+ if(x.includes("!")||(loud&&pk>.3&&w>2.8)||w>3.4)return"irritado ou exaltado";if(w>2.6)return"animado e acelerado";if((loud&&mean<.035&&w<1.5)||w<1)return"baixo, cansado ou triste";return"calmo"}
+function say(s){const u=new SpeechSynthesisUtterance(s);u.lang="pt-BR";u.rate=1.1;u.onend=()=>{const C=call;if(C&&C.done&&!speechSynthesis.pending&&!speechSynthesis.speaking){C.speaking=false;setCs("ouvindo");resume()}};speechSynthesis.speak(u)}
+function grab(){const v=call.vid,c=document.createElement("canvas"),k=640/(v.videoWidth||640);c.width=640;c.height=(v.videoHeight||360)*k;c.getContext("2d").drawImage(v,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.6)}
+async function shareScreen(){if(!call)return;const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(!mob&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){try{const s=await navigator.mediaDevices.getDisplayMedia({video:true}),v=document.createElement("video");v.srcObject=s;v.muted=true;await v.play();call.vid=v;call.ss=s;$("tela").textContent="🖥️ Tela ativa"}catch(e){}return}
+ if(confirm("O navegador do celular não deixa um site ver a sua tela (limite do Android/iOS). Posso usar a CÂMERA para ver o que você mostrar, ou você envia um PRINT.\n\nOK = câmera | Cancelar = enviar print")){
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}),v=document.createElement("video");v.srcObject=s;v.muted=true;v.playsInline=true;await v.play();call.vid=v;call.ss=s;$("tela").textContent="📷 Câmera ativa"}catch(e){alert("Não consegui abrir a câmera. Permita o acesso à câmera no cadeado da barra de endereço.")}
+ }else $("shot").click()}
+function loadShot(f){if(!f||!call)return;const im=new Image();im.onload=()=>{const k=640/im.width,c=document.createElement("canvas");c.width=640;c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);call.shot=c.toDataURL("image/jpeg",.6);$("tela").textContent="🖼️ Print pronto (fale!)"};im.src=URL.createObjectURL(f)}
+async function turn(x,auto){const C=call;if(!C||C.busy)return;C.busy=true;C.done=false;let full="",buf="";const tm=auto?"":tone(x);if(tm)$("tom").textContent="Tom percebido: "+tm;setCs("pensando");C.ctl=new AbortController();const sc=C.vid?grab():(C.shot||null);C.shot=null;
+ try{const r=await fetch(U.cfg.url+"/voice",{method:"POST",signal:C.ctl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({text:x,tom:tm,hist:C.hist,screen:sc,user:E,system:U.cfg.sys||""})});
+  const rd=r.body.getReader(),dec=new TextDecoder();C.speaking=true;setCs("falando");if(C.mob)try{C.rec.stop()}catch(e){}
+  for(;;){const{value,done}=await rd.read();if(done)break;const ch=dec.decode(value,{stream:true});full+=ch;buf+=ch;let m;while((m=buf.match(/^([\s\S]*?[.!?…]+)\s+/))){say(m[1]);buf=buf.slice(m[0].length)}}
+  if(buf.trim())say(buf)}catch(e){if(e.name!="AbortError"){$("heard").textContent="⚠️ Conexão com o servidor perdida.";C.speaking=false;setCs("ouvindo")}}
+ C.done=true;C.busy=false;C.last=Date.now();if(full){C.hist.push({r:"user",x},{r:"assistant",x:full});if(!U.mod)U.used+=Math.ceil(full.length/3);save();ui()}
+ if(!speechSynthesis.speaking&&!speechSynthesis.pending){C.speaking=false;if(call){setCs("ouvindo");resume()}}}
+function endCall(){const C=call;if(!C)return;C.on=false;clearInterval(C.tm);try{C.rec.stop()}catch(e){}if(C.st)C.st.getTracks().forEach(t=>t.stop());if(C.ss)C.ss.getTracks().forEach(t=>t.stop());if(C.ac)C.ac.close();speechSynthesis.cancel();if(C.ctl)C.ctl.abort();call=null;$("tela").textContent="🖥️ Compartilhar tela";$("callui").style.display="none"}
+let busy=false;
+function setBusy(b){busy=b;$("send").disabled=b;$("send").textContent=b?"…":"➤";$("t").placeholder=b?"A SSS está gerando... aguarde terminar":"Escreva para a SSS..."}
+function send(){if(busy)return;setBusy(true);_send().catch(e=>console.error(e)).finally(()=>setBusy(false))}
+function fail(e,th,body){th.classList.add("done");th.open=false;th.querySelector("summary").textContent="Interrompido";body.style.display="";const m=/Failed to fetch|NetworkError|Load failed/.test(e.message||"")?"Não consegui falar com o servidor (Colab/Kaggle caiu, desconectou ou a URL mudou).":(e.message||"Erro.");body.textContent="⚠️ "+m+" Nenhum crédito foi cobrado.";cur.m.push({r:"a",x:body.textContent});files=[];save();loadStatus();if(document.hidden)notify("Problema no servidor SSS")}
+async function loadStatus(){const p=$("plat");if(!U.cfg.url){p.textContent="";return}try{const s=await(await fetch(U.cfg.url+"/status")).json();p.textContent="🟢 "+s.plataforma+" · "+s.gpus+"×GPU · "+s.modo;p.title=s.heavy}catch(e){p.textContent="🔴 servidor offline"}}
+async function _send(){const x=$("t").value.trim();if(!x)return;const hss=$("mod").value=="HSS",ef=$("eff").value;
+ if(!U.mod&&U.granted-U.used<=0)return alert("Sem créditos. Aguarde o próximo bônus.");
+ askNotif();const pe=pendEdit;pendEdit=null;$("t").value="";cur.m.push({r:"u",x});if(cur.m.length==1)cur.t=x;bub("u",x);list();
+ const images=await Promise.all(files.filter(f=>f.type.startsWith("image/")).map(rd));const vids=[];
+ for(const f of files.filter(f=>f.type.startsWith("video/"))){if(!U.cfg.url)break;const fd=new FormData();fd.append("f",f);try{vids.push((await(await fetch(U.cfg.url+"/upload",{method:"POST",body:fd})).json()).id)}catch(e){}}
+ const a=bub("a","");const th=document.createElement("details");th.className="th";th.open=true;th.innerHTML="<summary>Pensando</summary>";a.before(th);a.style.display="none";const body=a;let res;
+ try{if(!U.cfg.url)throw 0;
+  const r=await(await fetch(U.cfg.url+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:x,model:hss?"HSS":"SSS-1.0",effort:ef,system:U.cfg.sys||"",images,videos:vids,edit:pe,user:E})})).json();
+  res=await poll(r.job,th)}
+ catch(e){if(U.cfg.url){fail(e,th,body);return}await think(th,["Entendendo o pedido","Esforço: "+ef]);res={reply:"(Modo demonstração: configure a URL do backend Colab em Perfil → Configurações.)\nVocê disse: "+x,tokens:Math.ceil(x.length/3)+40,files:[]}}
+ th.classList.add("done");th.open=false;th.querySelector("summary").textContent="Pensamentos";a.style.display="";
+ if(document.hidden)body.textContent=res.reply;else for(const c of res.reply){body.textContent+=c;if(Math.random()<.3)await sleep(8)}renderMd(body,res.reply);
+ (res.files||[]).forEach(f=>{if(f.preview)prPrev(body,f.preview);if(f.video){const v=document.createElement("video");v.src=U.cfg.url+f.video;v.controls=true;v.playsInline=true;v.style.cssText="max-width:100%;border-radius:10px;margin-top:8px";body.append(v);const l=document.createElement("a");l.href=U.cfg.url+f.video;l.target="_blank";l.textContent="⬇ "+f.name;body.append(l)}if(f.img){const i=new Image();i.className="gen";i.src=f.img;body.append(i)}if(f.url){const l=document.createElement("a");l.href=f.url;l.download=f.name;l.textContent="⬇ "+f.name;body.append(l)}});
+ const cost=Math.round(((res.tokens||0)+(res.images||0)*300+(res.sprites||0)*100)*(hss?1.5:1))+(res.extra||0)+EX[ef];
+ if(!U.mod)U.used+=cost;cur.m.push({r:"a",x:res.reply,fs:(res.files||[]).map(f=>f.video?f:{name:f.name})});files=[];$("fl").style.display="none";save();ui();
+ if(++pc%3==0)showPro();if(document.hidden)notify("Tarefa concluída: "+x.slice(0,50))}
+$("f").onchange=e=>{files=[...e.target.files];$("fl").textContent="📎 "+files.length;$("fl").style.display="inline";pop.style.display="none"};
+$("t").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+function setPic(i){const r=new FileReader();r.onload=()=>{U.cfg.pic=r.result;$("pic").src=r.result;save()};r.readAsDataURL(i.files[0])}
+function saveCfg(){U.cfg.url=$("url").value.trim().replace(/\/$/,"");U.cfg.sys=$("sys").value;save();pm.style.display="none";loadStatus();checkRole()}
+function logout(){location.reload()}
+const PRO_URL="";const PROS=["⭐ PRO: 10x mais créditos de bônus","⚡ PRO: prioridade na GPU, respostas mais rápidas","🧠 PRO: HSS com custo reduzido","📦 PRO: projetos maiores, sem limite de arquivos","🎨 PRO: mais imagens, sprites e modelos 3D"];let pi=0,pc=0;
+function bannerLoop(){const b=$("pb");$("pbt").textContent=PROS[0];setInterval(()=>{b.style.opacity=0;setTimeout(()=>{pi=(pi+1)%PROS.length;$("pbt").textContent=PROS[pi];b.style.opacity=1},400)},7000)}
+function showPro(){if(U&&U.mod)return;$("pro").style.display="flex"}function goPro(){PRO_URL?open(PRO_URL):alert("Pagamento ainda não configurado.")}
+const side=$("side"),pm=$("pm"),pop=$("pop");
+
+/* ===== Editor de imagem: circule o que quer alterar ===== */
+let pendEdit=null,ED=null;
+$("msgs").addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("gen"))editImg(e.target.src)});
+function editImg(src){const im=new Image();im.onload=()=>{const c=$("edc"),k=Math.min(1,900/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+ const m=document.createElement("canvas");m.width=c.width;m.height=c.height;ED={im,src,c,x:c.getContext("2d"),m,mx:m.getContext("2d"),dr:false,drew:false};edClear();$("edt").value="";$("ed").style.display="flex"};im.src=src}
+function edClear(){if(!ED)return;ED.x.drawImage(ED.im,0,0,ED.c.width,ED.c.height);ED.mx.fillStyle="#000";ED.mx.fillRect(0,0,ED.m.width,ED.m.height);ED.drew=false}
+function edClose(){$("ed").style.display="none";ED=null}
+function edXY(e){const r=ED.c.getBoundingClientRect();return[(e.clientX-r.left)*ED.c.width/r.width,(e.clientY-r.top)*ED.c.height/r.height]}
+function edStroke(a,b,c,d){const w=Math.max(4,ED.c.width/90);for(const[x,col]of[[ED.x,"rgba(122,31,43,.9)"],[ED.mx,"#fff"]]){x.strokeStyle=col;x.lineWidth=w;x.lineCap="round";x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}ED.drew=true}
+$("edc").onpointerdown=e=>{if(!ED)return;ED.dr=true;ED.c.setPointerCapture(e.pointerId);const[x,y]=edXY(e);edStroke(x,y,x,y);ED.l=[x,y]};
+$("edc").onpointermove=e=>{if(!ED||!ED.dr)return;const[x,y]=edXY(e);edStroke(ED.l[0],ED.l[1],x,y);ED.l=[x,y]};
+$("edc").onpointerup=()=>{if(ED)ED.dr=false};
+function edMask(){const w=ED.m.width,h=ED.m.height,p=ED.mx.getImageData(0,0,w,h).data,o=new Uint8Array(w*h),st=[];
+ const push=i=>{if(!o[i]&&p[i*4]<128){o[i]=1;st.push(i)}};
+ for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+ while(st.length){const i=st.pop(),x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i+w<w*h)push(i+w)}
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d"),id=cx.createImageData(w,h);
+ for(let i=0;i<w*h;i++){const v=o[i]?0:255;id.data[i*4]=v;id.data[i*4+1]=v;id.data[i*4+2]=v;id.data[i*4+3]=255}cx.putImageData(id,0,0);return cv.toDataURL("image/png")}
+function edApply(){if(!ED||!ED.drew)return alert("Circule na foto a área que quer alterar.");const t=$("edt").value.trim();if(!t)return alert("Diga o que mudar (ex.: deixe de vermelho).");if(busy)return alert("Aguarde a IA terminar.");
+ pendEdit={image:ED.src,mask:edMask(),text:t};$("t").value="✏️ "+t;edClose();send()}
+
+/* ===== Conta moderador (verificada no backend) ===== */
+let SESSPW="";async function checkRole(){if(!U.cfg.url||!SESSPW)return;try{const r=await(await fetch(U.cfg.url+"/auth/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:E,pass:SESSPW})})).json();U.mod=r.role=="mod";save();ui();$("pb").style.display=U.mod?"none":"flex"}catch(e){}}
+/* ===== Player de teste de jogo/site ===== */
+function prPrev(body,h){const w=document.createElement("div");w.className="pvw";const b=document.createElement("button");b.className="chip";b.textContent="▶ Testar aqui";
+ b.onclick=()=>{const o=w.querySelector("iframe");if(o){o.remove();b.textContent="▶ Testar aqui";return}const f=document.createElement("iframe");f.sandbox="allow-scripts allow-pointer-lock";f.srcdoc=h;w.append(f);b.textContent="⏹ Fechar player"};
+ const z=document.createElement("button");z.className="chip";z.textContent="⛶ Tela cheia";z.onclick=()=>w.classList.toggle("full");w.append(b,z);body.append(w)}
+/* ===== ProgramR (estúdio de anime) ===== */
+let prLast="";
+function prOpen(){$("pr").style.display="flex";prEst();$("prwm").disabled=!U.mod;$("prcr").textContent=U.mod?"👑 créditos ∞":(U.granted-U.used).toLocaleString("pt-BR")+" créditos";
+ if(!$("prchat").children.length)prMsg("a","Oi! Aqui você cria **animes completos**: roteiro → voz → quadros → animação → revisão → player. Descreva a ideia e toque em **Gerar anime**. Use 💬 Conversar para ajustar o roteiro antes.")}
+function prClose(){$("pr").style.display="none"}
+function prMsg(r,t){const d=document.createElement("div");d.className="m "+(r=="u"?"u":"a");if(r=="u")d.textContent=t;else renderMd(d,t);$("prchat").append(d);$("prchat").scrollTop=1e9;return d}
+function prCfg(){const d=$("prd").value=="c"?Math.round((+$("prdc").value||1)*60):+$("prd").value,f=$("prf").value=="c"?(+$("prfc").value||24):$("prf").value;return{secs:d,fps:f,mode:$("prmo").value,voice:$("prv").value,nowm:$("prwm").checked&&!!U.mod}}
+function prEst(){$("prdc").style.display=$("prd").value=="c"?"":"none";$("prfc").style.display=$("prf").value=="c"?"":"none";const c=prCfg(),hss=$("prm").value=="HSS",fps=c.fps=="auto"?20:+c.fps,fr=c.secs*fps,cost=Math.round(fr*5*(hss?1.5:1))+EX[$("pre").value],min=Math.round(Math.ceil(c.secs/5)*(12+(c.mode=="animada"?90:4)+3)/60);
+ $("pres").innerHTML=`<b>${fr.toLocaleString("pt-BR")}</b> quadros${c.fps=="auto"?" (média)":""}<br><b>${cost.toLocaleString("pt-BR")}</b> créditos${U.mod?" (grátis p/ moderador)":""}<br>Tempo estimado: ~${min>90?(min/60).toFixed(1)+" h":min+" min"} na T4`;return cost}
+async function prRun(payload,box,pb){const r=await(await fetch(U.cfg.url+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,user:E})})).json();let n=0,fl=0;
+ for(;;){let j;try{j=await(await fetch(U.cfg.url+"/job/"+r.job)).json();fl=0}catch(e){if(++fl>=4)throw new Error("Perdi a conexão com o servidor (Colab/Kaggle caiu?).");await sleep(3000);continue}
+  if(j.status=="missing")throw new Error("O servidor reiniciou e perdeu a tarefa.");
+  for(;n<j.thoughts.length;n++){const p=document.createElement("div");p.textContent="• "+j.thoughts[n];box.append(p);box.scrollTop=1e9;$("prchat").scrollTop=1e9}
+  if(pb)pb.style.width=Math.round((j.progress||0)*100)+"%";
+  if(j.status=="error")throw new Error(j.error||"Erro no servidor.");
+  if(j.status!="running")return j.result;await sleep(document.hidden?6000:2000)}}
+async function prSend(){const x=$("prt").value.trim();if(!x||busy)return;if(!U.cfg.url)return alert("Configure a URL do backend (foto de perfil → configurações).");prLast=x;$("prt").value="";setBusy(true);prMsg("u",x);const a=prMsg("a","");a.style.display="none";const th=document.createElement("div");th.className="prth";$("prchat").append(th);
+ try{const res=await prRun({text:x,model:$("prm").value,effort:$("pre").value,system:"Você é o assistente de roteiro do ProgramR. Ajude a planejar um anime (história, personagens, cenas). Seja empolgada e objetiva."},th,null);th.remove();a.style.display="";renderMd(a,res.reply);if(!U.mod){U.used+=Math.round((res.tokens||0)*($("prm").value=="HSS"?1.5:1));save();ui()}}
+ catch(e){th.remove();a.style.display="";a.textContent="⚠️ "+e.message}finally{setBusy(false)}}
+async function prGen(){if(busy)return;if(!U.cfg.url)return alert("Configure a URL do backend (foto de perfil → configurações).");const brief=$("prt").value.trim()||prLast;if(!brief)return alert("Descreva o anime que quer criar.");const est=prEst();
+ if(!U.mod&&est>U.granted-U.used)return alert("Créditos insuficientes: precisa de cerca de "+est.toLocaleString("pt-BR")+".");
+ if(!confirm("Gerar anime?\n"+$("pres").innerText.replace(/\n/g," · ")+"\n\nA GPU ficará ocupada durante todo esse tempo."))return;
+ prLast=brief;$("prt").value="";setBusy(true);prMsg("u","🎬 "+brief);const a=prMsg("a","");const th=document.createElement("div");th.className="prth";a.append(th);const bar=document.createElement("div");bar.className="prbar";bar.innerHTML="<i></i>";a.append(bar);
+ try{const res=await prRun({text:brief,model:$("prm").value,effort:$("pre").value,anime:{...prCfg(),brief},auth:{email:E,pass:SESSPW}},th,bar.firstChild);th.style.display="none";bar.remove();renderMd(a,res.reply);(res.files||[]).forEach(f=>{if(f.anime)prPlayer(a,f)});
+  if(!U.mod){U.used+=Math.round((res.tokens||0)*($("prm").value=="HSS"?1.5:1))+(res.extra||0)+EX[$("pre").value];save();ui()}if(document.hidden)notify("Seu anime está pronto!")}
+ catch(e){th.style.display="";bar.remove();const p=document.createElement("p");p.textContent="⚠️ "+e.message+" Nenhum crédito foi cobrado.";a.append(p)}finally{setBusy(false)}}
+function prPlayer(box,f){const m=f.anime,u=U.cfg.url,w=document.createElement("div");w.className="prp";
+ w.innerHTML=`<video controls playsinline src="${u+m.video}"></video><div class="prct"><button data-s="-1">⏮ −1 quadro</button><button data-s="1">+1 quadro ⏭</button><span class="fc">quadro 0 / ${m.frames_total}</span><a href="${u+m.video}" target="_blank">⬇ baixar</a></div><div class="prs2"></div><p style="font-size:12px;color:#6b7280">${m.duration.toFixed(0)}s · ${m.fps} fps · ${m.frames_gen.toLocaleString("pt-BR")} quadros gerados${m.watermark?" · marca d'água SoulS":""}${m.issues&&m.issues.length?" · "+m.issues.length+" plano(s) com pequenas falhas":" · revisão sem erros"}</p>`;
+ const v=w.querySelector("video"),fc=w.querySelector(".fc"),fr=1/m.fps,upd=()=>fc.textContent="quadro "+Math.round(v.currentTime*m.fps)+" / "+m.frames_total;v.ontimeupdate=upd;v.onseeked=upd;
+ w.querySelectorAll("button").forEach(b=>b.onclick=()=>{v.pause();v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(+b.dataset.s)*fr))});
+ const st=w.querySelector(".prs2");(m.shots||[]).forEach(s=>{const im=new Image();im.src=u+s.th;im.title=s.txt;im.onclick=()=>{v.currentTime=s.t;v.play()};st.append(im)});box.append(w)}
+</script></body></html>
